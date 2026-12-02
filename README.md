@@ -59,16 +59,13 @@
 
 ## 📊 GitHub Studio & Arcade
 
-<table width="100%">
-  <tr>
-    <td width="50%" align="center" valign="middle">
-      <img width="100%" src="https://raw.githubusercontent.com/Pidddd/Pidddd/output/github-code-pet.svg" alt="Code Pet" />
-    </td>
-    <td width="50%" align="center" valign="middle">
-      <img width="100%" src="https://raw.githubusercontent.com/Pidddd/Pidddd/output/github-arcade-card.svg" alt="GitHub Arcade Stats" />
-    </td>
-  </tr>
-</table>
+## 📊 GitHub Studio & Arcade
+
+<div align="center">
+  <img width="100%" src="https://raw.githubusercontent.com/Pidddd/Pidddd/output/github-code-pet.svg" alt="Code Pet" />
+  <br><br>
+  <img width="100%" src="https://raw.githubusercontent.com/Pidddd/Pidddd/output/github-arcade-card.svg" alt="GitHub Arcade Stats" />
+</div>
 
 <br>
 
