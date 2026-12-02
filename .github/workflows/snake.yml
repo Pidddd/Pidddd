@@ -2,11 +2,11 @@ name: generate animation
 
 on:
   schedule:
-    - cron: "0 */24 * * *" 
+    - cron: "0 */24 * * *"
   workflow_dispatch:
   push:
     branches:
-    - main
+      - main
 
 permissions:
   contents: write
@@ -18,26 +18,23 @@ jobs:
     steps:
       - name: checkout repository
         uses: actions/checkout@v4
-      - name: generate github-contribution-grid-snake.svg
-        uses: Platane/snk/svg-only@v3
-        with:
-          github_user_name: ${{ github.repository_owner }}
-          outputs: |
-            dist/github-contribution-grid-snake.svg
-            dist/github-contribution-grid-snake-dark.svg?palette=github-dark
       - name: setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: generate github-arcade-card.svg
-        run: node scripts/generate-arcade.mjs
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - name: generate github-code-pet.svg
         run: node scripts/generate-code-pet.mjs
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      - name: push github-contribution-grid-snake.svg to the output branch
+      - name: generate github-arcade-card.svg
+        run: node scripts/generate-arcade.mjs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: generate github-contribution-city.svg
+        run: node scripts/generate-contribution-city.mjs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: push generated svgs to the output branch
         uses: crazy-max/ghaction-github-pages@v3.1.0
         with:
           target_branch: output
