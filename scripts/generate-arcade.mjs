@@ -9,7 +9,7 @@ const GRAPHQL_ENDPOINT = 'https://api.github.com/graphql';
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const OUTPUT_PATH = resolve(__dirname, '..', 'dist', 'github-arcade-card.svg');
 
-const ACCENT_PALETTE = ['#58A6FF', '#3FB950', '#D29922', '#79C0FF', '#56D364'];
+const ACCENT_PALETTE = ['#58A6FF', '#3FB950', '#D29922', '#79C0FF'];
 
 const GRAPHQL_QUERY = `
   query ArcadeProfileStats($login: String!) {
@@ -69,15 +69,13 @@ function getDummyData(username) {
       { name: 'SI-DRIPP', stars: 18, pushedAt: '2026-11-28T10:00:00Z' },
       { name: 'SOBAT-UI', stars: 12, pushedAt: '2026-10-19T14:20:00Z' },
       { name: 'Pidddd', stars: 9, pushedAt: '2026-12-01T08:00:00Z' },
-      { name: 'pbl-inventory-api', stars: 6, pushedAt: '2026-09-14T16:45:00Z' },
-      { name: 'oop-java-labs', stars: 4, pushedAt: '2026-08-22T12:10:00Z' },
+      { name: 'pbl-inventory', stars: 6, pushedAt: '2026-09-14T16:45:00Z' },
     ],
     topLanguages: [
-      { name: 'PHP', percentage: 36.4 },
-      { name: 'JavaScript', percentage: 24.8 },
-      { name: 'Java', percentage: 18.2 },
-      { name: 'CSS', percentage: 12.1 },
-      { name: 'HTML', percentage: 8.5 },
+      { name: 'PHP', percentage: 38.4 },
+      { name: 'JavaScript', percentage: 26.2 },
+      { name: 'Java', percentage: 20.1 },
+      { name: 'CSS', percentage: 15.3 },
     ],
   };
 }
@@ -104,7 +102,7 @@ function transformGitHubData(user) {
       }
       return new Date(b.pushedAt).getTime() - new Date(a.pushedAt).getTime();
     })
-    .slice(0, 5)
+    .slice(0, 4)
     .map((repo) => ({
       name: repo.name,
       stars: repo.stargazerCount || 0,
@@ -126,7 +124,7 @@ function transformGitHubData(user) {
 
   const topLanguages = [...languageTotals.entries()]
     .sort((a, b) => b[1] - a[1])
-    .slice(0, 5)
+    .slice(0, 4)
     .map(([name, size]) => ({
       name,
       percentage: grandTotalBytes > 0 ? Number(((size / grandTotalBytes) * 100).toFixed(1)) : 0,
@@ -204,74 +202,73 @@ function formatCompact(num) {
 
 function renderContributionBars(weeklyContributions) {
   const maxWeekly = Math.max(...weeklyContributions, 1);
-  const maxLevels = 12;
-  const chartBottomY = 216;
-  const barStartX = 36;
-  const barWidth = 4;
-  const barStep = 5;
+  const maxLevels = 8;
+  const chartBottomY = 110;
+  const barStartX = 164;
+  const barWidth = 3;
+  const barStep = 4.35;
 
   const bars = weeklyContributions
     .map((count, index) => {
-      const x = barStartX + index * barStep;
+      const x = (barStartX + index * barStep).toFixed(1);
       if (count <= 0) {
         return `<rect x="${x}" y="${chartBottomY - 2}" width="${barWidth}" height="2" rx="0.5" fill="#21262D"/>`;
       }
       const levels = Math.max(1, Math.min(maxLevels, Math.ceil((count / maxWeekly) * maxLevels)));
-      const height = levels * 6 - 2;
+      const height = levels * 5 - 2;
       const y = chartBottomY - height;
       return `<rect x="${x}" y="${y}" width="${barWidth}" height="${height}" rx="0.5" fill="url(#arcadeBarGrad)"/>`;
     })
-    .join('\n        ');
+    .join('\n      ');
 
   const cutouts = Array.from({ length: maxLevels - 1 }, (_, i) => {
-    const y = chartBottomY - (i + 1) * 6;
-    return `<rect x="35" y="${y}" width="262" height="2" fill="#0D1117"/>`;
-  }).join('\n        ');
+    const y = chartBottomY - (i + 1) * 5;
+    return `<rect x="162" y="${y}" width="229" height="2" fill="#0D1117"/>`;
+  }).join('\n      ');
 
   return { bars, cutouts, peakWeekly: Math.max(...weeklyContributions, 0) };
 }
 
 function renderHiScores(topRepos) {
   if (!topRepos.length) {
-    return `<text x="455" y="148" text-anchor="middle" class="mono" font-size="11" fill="#8B949E">NO PUBLIC REPOS</text>`;
+    return `<text x="110" y="198" text-anchor="middle" class="mono" font-size="9.5" fill="#8B949E">NO PUBLIC REPOS</text>`;
   }
 
-  const rankColors = ['#D29922', '#58A6FF', '#3FB950', '#8B949E', '#8B949E'];
+  const rankColors = ['#D29922', '#58A6FF', '#3FB950', '#8B949E'];
 
   return topRepos
-    .slice(0, 5)
+    .slice(0, 4)
     .map((repo, index) => {
-      const y = 62 + index * 34;
+      const y = 166 + index * 22;
       const rank = String(index + 1).padStart(2, '0');
       const rankColor = rankColors[index] || '#8B949E';
       const starColor = repo.stars > 0 ? '#E6EDF3' : '#8B949E';
-      const name = escapeXml(truncate(repo.name, 17));
+      const name = escapeXml(truncate(repo.name, 13));
       const stars = escapeXml(formatCompact(repo.stars));
 
       return `
-      <g>
-        <rect x="344" y="${y}" width="222" height="28" rx="6" fill="#0D1117" stroke="#21262D" stroke-width="1"/>
-        <text x="353" y="${y + 18}" class="mono bold" font-size="10.5" fill="${rankColor}">${rank}</text>
-        <text x="374" y="${y + 18}" class="mono bold" font-size="11" fill="#E6EDF3">${name}</text>
-        <text x="558" y="${y + 18}" text-anchor="end" class="mono bold" font-size="10.5"><tspan fill="#D29922">★</tspan><tspan fill="${starColor}"> ${stars}</tspan></text>
-      </g>`;
+    <g>
+      <text x="27" y="${y}" class="mono bold" font-size="9" fill="${rankColor}">${rank}</text>
+      <text x="44" y="${y}" class="mono bold" font-size="9.5" fill="#E6EDF3">${name}</text>
+      <text x="193" y="${y}" text-anchor="end" class="mono bold" font-size="9"><tspan fill="#D29922">★</tspan><tspan fill="${starColor}"> ${stars}</tspan></text>
+    </g>`;
     })
     .join('');
 }
 
 function renderPowerUps(topLanguages) {
   if (!topLanguages.length) {
-    return `<text x="714" y="148" text-anchor="middle" class="mono" font-size="11" fill="#8B949E">NO LANGUAGE DATA</text>`;
+    return `<text x="305" y="198" text-anchor="middle" class="mono" font-size="9.5" fill="#8B949E">NO LANG DATA</text>`;
   }
 
-  const totalBlocks = 26;
+  const totalBlocks = 21;
 
   return topLanguages
-    .slice(0, 5)
+    .slice(0, 4)
     .map((lang, index) => {
-      const y = 62 + index * 34;
+      const y = 156 + index * 22;
       const color = ACCENT_PALETTE[index % ACCENT_PALETTE.length];
-      const name = escapeXml(truncate(lang.name, 15));
+      const name = escapeXml(truncate(lang.name, 12));
       const pctLabel = `${lang.percentage.toFixed(1)}%`;
       const filledBlocks =
         lang.percentage > 0
@@ -279,20 +276,17 @@ function renderPowerUps(topLanguages) {
           : 0;
 
       const blocks = Array.from({ length: totalBlocks }, (_, blockIndex) => {
-        const bx = 611 + blockIndex * 8;
-        const isFilled = blockIndex < filledBlocks;
-        const fill = isFilled ? color : '#21262D';
-        return `<rect x="${bx}" y="${y + 18}" width="6" height="8" rx="1" fill="${fill}"/>`;
+        const bx = 222 + blockIndex * 8;
+        const fill = blockIndex < filledBlocks ? color : '#21262D';
+        return `<rect x="${bx}" y="${y + 10}" width="6" height="5" rx="1" fill="${fill}"/>`;
       }).join('');
 
       return `
-      <g>
-        <rect x="608" y="${y + 4}" width="6" height="6" rx="1" fill="${color}"/>
-        <text x="620" y="${y + 11}" class="mono bold" font-size="10.5" fill="#E6EDF3">${name}</text>
-        <text x="820" y="${y + 11}" text-anchor="end" class="mono bold" font-size="10" fill="${color}">${pctLabel}</text>
-        <rect x="608" y="${y + 16}" width="212" height="12" rx="3" fill="#0D1117" stroke="#21262D" stroke-width="1"/>
-        <g class="power-bar">${blocks}</g>
-      </g>`;
+    <g>
+      <text x="222" y="${y + 7}" class="mono bold" font-size="9" fill="#E6EDF3">${name}</text>
+      <text x="388" y="${y + 7}" text-anchor="end" class="mono bold" font-size="8.5" fill="${color}">${pctLabel}</text>
+      <g class="power-bar">${blocks}</g>
+    </g>`;
     })
     .join('');
 }
@@ -305,21 +299,26 @@ function renderSvg(data) {
   const hiScoresMarkup = renderHiScores(data.topRepos);
   const powerUpsMarkup = renderPowerUps(data.topLanguages);
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="850" height="260" viewBox="0 0 850 260" role="img" aria-label="GitHub Retro Arcade Stats for ${escapeXml(data.username)}">
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="415" height="260" viewBox="0 0 415 260" role="img" aria-label="GitHub Retro Arcade Stats for ${escapeXml(data.username)}">
   <defs>
-    <linearGradient id="arcadeBarGrad" gradientUnits="userSpaceOnUse" x1="0" y1="216" x2="0" y2="144">
+    <linearGradient id="arcadeBgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0D1117"/>
+      <stop offset="55%" stop-color="#11161E"/>
+      <stop offset="100%" stop-color="#161B22"/>
+    </linearGradient>
+    <linearGradient id="arcadeBarGrad" gradientUnits="userSpaceOnUse" x1="0" y1="110" x2="0" y2="70">
       <stop offset="0%" stop-color="#3FB950"/>
       <stop offset="55%" stop-color="#58A6FF"/>
       <stop offset="100%" stop-color="#D29922"/>
     </linearGradient>
     <pattern id="scanlines" width="4" height="4" patternUnits="userSpaceOnUse">
-      <rect width="4" height="2" fill="#000000" fill-opacity="0.16"/>
+      <rect width="4" height="2" fill="#000000" fill-opacity="0.14"/>
     </pattern>
     <clipPath id="outerClip">
-      <rect x="1" y="1" width="848" height="258" rx="15"/>
+      <rect x="1" y="1" width="413" height="258" rx="15"/>
     </clipPath>
     <filter id="neonGlow" x="-10%" y="-10%" width="120%" height="120%">
-      <feGaussianBlur stdDeviation="1.6" result="blur"/>
+      <feGaussianBlur stdDeviation="1.4" result="blur"/>
       <feMerge>
         <feMergeNode in="blur"/>
         <feMergeNode in="SourceGraphic"/>
@@ -357,53 +356,48 @@ function renderSvg(data) {
     }
   ]]></style>
 
-  <rect x="0.5" y="0.5" width="849" height="259" rx="16" fill="#0D1117" stroke="#30363D" stroke-width="1"/>
-  <rect x="1" y="1" width="848" height="258" fill="url(#scanlines)" clip-path="url(#outerClip)"/>
+  <rect x="0.5" y="0.5" width="414" height="259" rx="16" fill="url(#arcadeBgGrad)" stroke="#30363D" stroke-width="1"/>
+  <rect x="1" y="1" width="413" height="258" fill="url(#scanlines)" clip-path="url(#outerClip)"/>
 
-  <g id="panel-player">
-    <rect x="16" y="16" width="300" height="228" rx="14" fill="#161B22" stroke="#30363D" stroke-width="1"/>
-    <text x="30" y="39" class="mono bold" font-size="12" letter-spacing="1"><tspan fill="#8B949E">PLAYER: </tspan><tspan fill="#58A6FF">${playerUpper}</tspan></text>
+  <g id="arcade-header">
+    <text x="18" y="31" class="mono bold" font-size="11.5" letter-spacing="1"><tspan fill="#8B949E">PLAYER: </tspan><tspan fill="#58A6FF">${playerUpper}</tspan></text>
     <g class="blink">
-      <circle cx="270" cy="35" r="3" fill="#3FB950"/>
-      <text x="278" y="39" class="mono bold" font-size="11" fill="#3FB950" letter-spacing="1">1UP</text>
+      <circle cx="366" cy="27" r="3" fill="#3FB950"/>
+      <text x="374" y="31" class="mono bold" font-size="10.5" fill="#3FB950" letter-spacing="1">1UP</text>
     </g>
-    <line x1="30" y1="50" x2="302" y2="50" stroke="#30363D" stroke-width="1"/>
+    <line x1="18" y1="42" x2="397" y2="42" stroke="#30363D" stroke-width="1"/>
+  </g>
 
-    <text x="30" y="68" class="mono bold" font-size="10" fill="#D29922" letter-spacing="1.5">SCORE</text>
-    <text x="302" y="68" text-anchor="end" class="mono" font-size="9" fill="#8B949E" letter-spacing="0.8">LAST 52 WEEKS</text>
-    <text x="30" y="102" class="mono bold" font-size="30" fill="#E6EDF3" letter-spacing="1">${scoreFormatted}</text>
-    <text x="302" y="90" text-anchor="end" class="mono bold" font-size="10" fill="#3FB950" letter-spacing="0.8">CONTRIBS</text>
-    <text x="302" y="103" text-anchor="end" class="mono" font-size="9" fill="#8B949E">AVG ${avgWeekly}/WK</text>
+  <g id="arcade-score-wave">
+    <text x="18" y="61" class="mono bold" font-size="9" fill="#D29922" letter-spacing="1.2">SCORE</text>
+    <text x="18" y="90" class="mono bold" font-size="25" fill="#E6EDF3" letter-spacing="0.5">${scoreFormatted}</text>
+    <text x="18" y="106" class="mono bold" font-size="8.5" fill="#3FB950">AVG ${avgWeekly}/WK</text>
+    <text x="18" y="116" class="mono" font-size="7.5" fill="#8B949E">PAST 52 WEEKS</text>
 
-    <rect x="30" y="118" width="272" height="114" rx="8" fill="#0D1117" stroke="#30363D" stroke-width="1"/>
-    <text x="38" y="133" class="mono" font-size="8.5" fill="#8B949E" letter-spacing="1">WEEKLY ARCADE</text>
-    <text x="294" y="133" text-anchor="end" class="mono bold" font-size="8.5" fill="#58A6FF">PEAK ${peakWeekly}</text>
+    <rect x="154" y="51" width="243" height="66" rx="9" fill="#0D1117" stroke="#30363D" stroke-width="1"/>
+    <text x="163" y="63" class="mono" font-size="7.5" fill="#8B949E" letter-spacing="0.8">52W ACTIVITY</text>
+    <text x="389" y="63" text-anchor="end" class="mono bold" font-size="7.5" fill="#58A6FF">PEAK ${peakWeekly}</text>
     <g class="chart-pulse" filter="url(#neonGlow)">
       ${bars}
     </g>
     <g>
       ${cutouts}
     </g>
-    <text x="38" y="226" class="mono" font-size="7.5" fill="#6E7681">-52W</text>
-    <text x="166" y="226" text-anchor="middle" class="mono" font-size="7.5" fill="#6E7681">-26W</text>
-    <text x="294" y="226" text-anchor="end" class="mono bold" font-size="7.5" fill="#3FB950">NOW</text>
   </g>
 
   <g id="panel-hiscores">
-    <rect x="330" y="16" width="250" height="228" rx="14" fill="#161B22" stroke="#30363D" stroke-width="1"/>
-    <rect x="344" y="30" width="6" height="6" rx="1" fill="#D29922"/>
-    <text x="356" y="39" class="mono bold" font-size="12" fill="#D29922" letter-spacing="1.2">HI-SCORES</text>
-    <text x="566" y="39" text-anchor="end" class="mono" font-size="9" fill="#8B949E" letter-spacing="0.8">TOP REPOS</text>
-    <line x1="344" y1="50" x2="566" y2="50" stroke="#30363D" stroke-width="1"/>
+    <rect x="18" y="126" width="184" height="118" rx="10" fill="#0D1117" fill-opacity="0.92" stroke="#30363D" stroke-width="1"/>
+    <rect x="27" y="135" width="5" height="5" rx="1" fill="#D29922"/>
+    <text x="37" y="141" class="mono bold" font-size="9.5" fill="#D29922" letter-spacing="1">HI-SCORES</text>
+    <line x1="26" y1="149" x2="194" y2="149" stroke="#21262D" stroke-width="1"/>
     ${hiScoresMarkup}
   </g>
 
   <g id="panel-powerups">
-    <rect x="594" y="16" width="240" height="228" rx="14" fill="#161B22" stroke="#30363D" stroke-width="1"/>
-    <rect x="608" y="30" width="6" height="6" rx="1" fill="#3FB950"/>
-    <text x="620" y="39" class="mono bold" font-size="12" fill="#3FB950" letter-spacing="1.2">POWER-UPS</text>
-    <text x="820" y="39" text-anchor="end" class="mono" font-size="9" fill="#8B949E" letter-spacing="0.8">TOP LANGS</text>
-    <line x1="608" y1="50" x2="820" y2="50" stroke="#30363D" stroke-width="1"/>
+    <rect x="213" y="126" width="184" height="118" rx="10" fill="#0D1117" fill-opacity="0.92" stroke="#30363D" stroke-width="1"/>
+    <rect x="222" y="135" width="5" height="5" rx="1" fill="#3FB950"/>
+    <text x="232" y="141" class="mono bold" font-size="9.5" fill="#3FB950" letter-spacing="1">POWER-UPS</text>
+    <line x1="221" y1="149" x2="389" y2="149" stroke="#21262D" stroke-width="1"/>
     ${powerUpsMarkup}
   </g>
 </svg>

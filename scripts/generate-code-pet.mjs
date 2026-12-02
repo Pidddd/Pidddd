@@ -323,18 +323,18 @@ function renderMascot(stageConfig, isActive) {
 function renderLanguagePills(topLanguages) {
   const langs = topLanguages.slice(0, 4);
   if (!langs.length) {
-    return `<text x="425" y="213" text-anchor="middle" class="mono" font-size="10.5" fill="#8B949E">NO LANGUAGES</text>`;
+    return `<text x="207.5" y="232" text-anchor="middle" class="mono" font-size="9.5" fill="#8B949E">NO LANGUAGES</text>`;
   }
 
-  const gap = 8;
+  const gap = 6;
   const items = langs.map((lang) => {
-    const label = truncate(lang.name, 11);
-    const width = Math.max(58, Math.round(label.length * 6.6 + 24));
+    const label = truncate(lang.name, 10);
+    const width = Math.max(54, Math.round(label.length * 6.2 + 22));
     return { label, color: lang.color, width };
   });
 
   const totalWidth = items.reduce((sum, item) => sum + item.width, 0) + gap * (items.length - 1);
-  let cursorX = Math.round(425 - totalWidth / 2);
+  let cursorX = Math.round(207.5 - totalWidth / 2);
 
   return items
     .map((item) => {
@@ -342,9 +342,9 @@ function renderLanguagePills(topLanguages) {
       cursorX += item.width + gap;
       return `
       <g>
-        <rect x="${x}" y="198" width="${item.width}" height="26" rx="13" fill="#0D1117" stroke="#30363D" stroke-width="1"/>
-        <circle cx="${x + 12}" cy="211" r="3.5" fill="${escapeXml(item.color)}"/>
-        <text x="${x + 21}" y="214.5" class="mono bold" font-size="10" fill="#E6EDF3">${escapeXml(item.label)}</text>
+        <rect x="${x}" y="216" width="${item.width}" height="24" rx="12" fill="#0D1117" stroke="#30363D" stroke-width="1"/>
+        <circle cx="${x + 11}" cy="228" r="3" fill="${escapeXml(item.color)}"/>
+        <text x="${x + 19}" y="231.2" class="mono bold" font-size="9.5" fill="#E6EDF3">${escapeXml(item.label)}</text>
       </g>`;
     })
     .join('');
@@ -352,18 +352,12 @@ function renderLanguagePills(topLanguages) {
 
 function renderStars() {
   const stars = [
-    { x: 64, y: 108, r: 1.5, cls: 'star-1', fill: '#E6EDF3' },
-    { x: 118, y: 84, r: 1.1, cls: 'star-2', fill: '#79C0FF' },
-    { x: 176, y: 122, r: 1.4, cls: 'star-3', fill: '#E6EDF3' },
-    { x: 248, y: 66, r: 1.6, cls: 'star-2', fill: '#58A6FF' },
-    { x: 286, y: 132, r: 1.2, cls: 'star-1', fill: '#E6EDF3' },
-    { x: 312, y: 44, r: 1.1, cls: 'star-3', fill: '#D29922' },
-    { x: 540, y: 46, r: 1.3, cls: 'star-1', fill: '#79C0FF' },
-    { x: 572, y: 128, r: 1.5, cls: 'star-2', fill: '#E6EDF3' },
-    { x: 616, y: 74, r: 1.2, cls: 'star-3', fill: '#A371F7' },
-    { x: 688, y: 110, r: 1.6, cls: 'star-1', fill: '#E6EDF3' },
-    { x: 748, y: 86, r: 1.2, cls: 'star-2', fill: '#3FB950' },
-    { x: 794, y: 124, r: 1.4, cls: 'star-3', fill: '#79C0FF' },
+    { x: 34, y: 66, r: 1.2, cls: 'star-1', fill: '#E6EDF3' },
+    { x: 142, y: 60, r: 1.1, cls: 'star-2', fill: '#79C0FF' },
+    { x: 138, y: 172, r: 1.3, cls: 'star-3', fill: '#E6EDF3' },
+    { x: 274, y: 62, r: 1.2, cls: 'star-1', fill: '#58A6FF' },
+    { x: 278, y: 174, r: 1.1, cls: 'star-2', fill: '#A371F7' },
+    { x: 386, y: 64, r: 1.3, cls: 'star-3', fill: '#3FB950' },
   ];
 
   return stars
@@ -377,19 +371,19 @@ function renderSvg(data) {
   const statusText = data.isActiveThisWeek ? 'ACTIVE' : 'SLEEPING';
   const statusColor = data.isActiveThisWeek ? '#3FB950' : '#D29922';
   const statusBadgeText = `WEEK ${weekStr} · ${statusText}`;
-  const statusBadgeWidth = Math.round(statusBadgeText.length * 6.8 + 36);
-  const statusBadgeX = 822 - statusBadgeWidth;
+  const statusBadgeWidth = Math.round(statusBadgeText.length * 6.0 + 30);
+  const statusBadgeX = 397 - statusBadgeWidth;
 
   const stageBadgeText = `STAGE ${stageConfig.stage} · ${stageConfig.label}`;
-  const stageBadgeWidth = Math.round(stageBadgeText.length * 6.5 + 32);
+  const stageBadgeWidth = Math.round(stageBadgeText.length * 5.6 + 24);
 
   const totalFormatted = Number(data.totalContributions || 0).toLocaleString('en-US');
   const streakClamped = Math.max(0, Math.min(52, data.weeklyStreak || 0));
-  const streakBarFill = streakClamped > 0 ? Math.max(8, Math.round((streakClamped / 52) * 168)) : 0;
-  const evoBarFill = Math.max(6, Math.round(stageConfig.progress * 168));
+  const streakBarFill = streakClamped > 0 ? Math.max(6, Math.round((streakClamped / 52) * 96)) : 0;
+  const evoBarFill = Math.max(6, Math.round(stageConfig.progress * 96));
   const nextLabel = stageConfig.nextTarget ? `NEXT ${stageConfig.nextTarget}` : 'MAX EVO';
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="850" height="250" viewBox="0 0 850 250" role="img" aria-label="GitHub Code Pet for ${escapeXml(data.username)}">
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="415" height="260" viewBox="0 0 415 260" role="img" aria-label="GitHub Code Pet for ${escapeXml(data.username)}">
   <defs>
     <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#0D1117"/>
@@ -411,7 +405,7 @@ function renderSvg(data) {
       <stop offset="100%" stop-color="${stageConfig.secondary}"/>
     </linearGradient>
     <filter id="softGlow" x="-30%" y="-30%" width="160%" height="160%">
-      <feGaussianBlur stdDeviation="2.2" result="blur"/>
+      <feGaussianBlur stdDeviation="2" result="blur"/>
       <feMerge>
         <feMergeNode in="blur"/>
         <feMergeNode in="SourceGraphic"/>
@@ -420,9 +414,6 @@ function renderSvg(data) {
   </defs>
 
   <style><![CDATA[
-    .sans {
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
-    }
     .mono {
       font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, Courier, monospace;
     }
@@ -452,7 +443,7 @@ function renderSvg(data) {
     }
     @keyframes petFloat {
       0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-5px); }
+      50% { transform: translateY(-4px); }
     }
     @keyframes auraBreathe {
       0%, 100% { opacity: 0.72; }
@@ -472,65 +463,62 @@ function renderSvg(data) {
     }
   ]]></style>
 
-  <rect x="0.5" y="0.5" width="849" height="249" rx="16" fill="url(#bgGrad)" stroke="#30363D" stroke-width="1"/>
+  <rect x="0.5" y="0.5" width="414" height="259" rx="16" fill="url(#bgGrad)" stroke="#30363D" stroke-width="1"/>
 
   <g id="starfield">
     ${renderStars()}
   </g>
 
-  <g id="hud-guides" opacity="0.45">
-    <path d="M 234 102 L 320 102 L 334 114" fill="none" stroke="#30363D" stroke-width="1"/>
-    <circle cx="234" cy="102" r="2.2" fill="${stageConfig.primary}"/>
-    <path d="M 616 102 L 530 102 L 516 114" fill="none" stroke="#30363D" stroke-width="1"/>
-    <circle cx="616" cy="102" r="2.2" fill="${stageConfig.secondary}"/>
-  </g>
-
   <g id="header-left">
-    <text x="28" y="37" class="mono bold" font-size="11.5" letter-spacing="1.2"><tspan fill="#E6EDF3">${escapeXml(data.username.toUpperCase())}</tspan><tspan fill="#8B949E"> // CODE PET</tspan></text>
-    <rect x="28" y="46" width="${stageBadgeWidth}" height="22" rx="11" fill="#0D1117" stroke="${stageConfig.primary}" stroke-opacity="0.65" stroke-width="1"/>
-    <circle cx="40" cy="57" r="3" fill="${stageConfig.primary}"/>
-    <text x="49" y="60.5" class="mono bold" font-size="9.5" fill="${stageConfig.secondary}" letter-spacing="0.6">${escapeXml(stageBadgeText)}</text>
+    <text x="18" y="29" class="mono bold" font-size="11" letter-spacing="1"><tspan fill="#E6EDF3">CODE PET</tspan><tspan fill="#6E7681"> // ${escapeXml(data.username.toUpperCase())}</tspan></text>
+    <rect x="18" y="36" width="${stageBadgeWidth}" height="19" rx="9.5" fill="#0D1117" stroke="${stageConfig.primary}" stroke-opacity="0.6" stroke-width="1"/>
+    <circle cx="28" cy="45.5" r="2.6" fill="${stageConfig.primary}"/>
+    <text x="35" y="48.5" class="mono bold" font-size="8.5" fill="${stageConfig.secondary}" letter-spacing="0.4">${escapeXml(stageBadgeText)}</text>
   </g>
 
   <g id="status-badge">
-    <rect x="${statusBadgeX}" y="24" width="${statusBadgeWidth}" height="26" rx="13" fill="#0D1117" stroke="${statusColor}" stroke-opacity="0.6" stroke-width="1"/>
-    <circle cx="${statusBadgeX + 14}" cy="37" r="3.5" fill="${statusColor}" class="status-pulse"/>
-    <text x="${statusBadgeX + 24}" y="40.5" class="mono bold" font-size="10" fill="#E6EDF3" letter-spacing="0.8">${escapeXml(statusBadgeText)}</text>
-  </g>
-
-  <g id="pet-capsule">
-    <ellipse cx="425" cy="102" rx="118" ry="76" fill="url(#auraGrad)" class="aura-breathe"/>
-    <ellipse cx="425" cy="166" rx="78" ry="12" fill="#0D1117" stroke="#30363D" stroke-width="1.2"/>
-    <ellipse cx="425" cy="161" rx="64" ry="8.5" fill="${stageConfig.primary}" fill-opacity="0.22" stroke="${stageConfig.primary}" stroke-width="1.3" filter="url(#softGlow)"/>
-    <path d="M 353 158 L 353 90 A 72 72 0 0 1 497 90 L 497 158 A 72 11 0 0 1 353 158 Z" fill="url(#capsuleGlass)" stroke="${stageConfig.primary}" stroke-opacity="0.55" stroke-width="1.4"/>
-    <path d="M 366 86 A 59 59 0 0 1 402 36" fill="none" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="2.5" stroke-linecap="round"/>
-    <ellipse cx="425" cy="155" rx="34" ry="4.5" fill="#0D1117" opacity="0.5"/>
-    ${renderMascot(stageConfig, data.isActiveThisWeek)}
+    <rect x="${statusBadgeX}" y="18" width="${statusBadgeWidth}" height="24" rx="12" fill="#0D1117" stroke="${statusColor}" stroke-opacity="0.6" stroke-width="1"/>
+    <circle cx="${statusBadgeX + 12}" cy="30" r="3" fill="${statusColor}" class="status-pulse"/>
+    <text x="${statusBadgeX + 20}" y="33.2" class="mono bold" font-size="9" fill="#E6EDF3" letter-spacing="0.5">${escapeXml(statusBadgeText)}</text>
   </g>
 
   <g id="card-contributions">
-    <rect x="28" y="152" width="196" height="74" rx="12" fill="#0D1117" fill-opacity="0.88" stroke="#30363D" stroke-width="1"/>
-    <text x="42" y="170" class="mono bold" font-size="9" fill="#8B949E" letter-spacing="1">TOTAL CONTRIBUTIONS</text>
-    <text x="42" y="199" class="mono bold" font-size="24" fill="#E6EDF3">${escapeXml(totalFormatted)}</text>
-    <text x="210" y="197" text-anchor="end" class="mono bold" font-size="9" fill="${stageConfig.secondary}">${escapeXml(nextLabel)}</text>
-    <rect x="42" y="210" width="168" height="6" rx="3" fill="#21262D"/>
-    <rect x="42" y="210" width="${evoBarFill}" height="6" rx="3" fill="url(#accentGrad)"/>
+    <rect x="18" y="76" width="116" height="88" rx="10" fill="#0D1117" fill-opacity="0.88" stroke="#30363D" stroke-width="1"/>
+    <text x="28" y="93" class="mono bold" font-size="8.5" fill="#8B949E" letter-spacing="0.8">CONTRIBS</text>
+    <text x="28" y="122" class="mono bold" font-size="22" fill="#E6EDF3">${escapeXml(totalFormatted)}</text>
+    <text x="28" y="138" class="mono bold" font-size="8" fill="${stageConfig.secondary}">${escapeXml(nextLabel)}</text>
+    <rect x="28" y="147" width="96" height="5" rx="2.5" fill="#21262D"/>
+    <rect x="28" y="147" width="${evoBarFill}" height="5" rx="2.5" fill="url(#accentGrad)"/>
   </g>
 
-  <g id="language-pills">
-    ${renderLanguagePills(data.topLanguages)}
+  <g id="pet-capsule">
+    <ellipse cx="207.5" cy="116" rx="68" ry="54" fill="url(#auraGrad)" class="aura-breathe"/>
+    <ellipse cx="207.5" cy="168" rx="56" ry="9" fill="#0D1117" stroke="#30363D" stroke-width="1.1"/>
+    <ellipse cx="207.5" cy="164" rx="46" ry="6.5" fill="${stageConfig.primary}" fill-opacity="0.22" stroke="${stageConfig.primary}" stroke-width="1.2" filter="url(#softGlow)"/>
+    <path d="M 156 161 L 156 106 A 51.5 51.5 0 0 1 259 106 L 259 161 A 51.5 8 0 0 1 156 161 Z" fill="url(#capsuleGlass)" stroke="${stageConfig.primary}" stroke-opacity="0.55" stroke-width="1.3"/>
+    <path d="M 166 104 A 42 42 0 0 1 191 67" fill="none" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="2" stroke-linecap="round"/>
+    <ellipse cx="207.5" cy="159" rx="24" ry="3.5" fill="#0D1117" opacity="0.5"/>
+    <g transform="translate(207.5, 118) scale(0.76) translate(-425, -104)">
+      ${renderMascot(stageConfig, data.isActiveThisWeek)}
+    </g>
   </g>
 
   <g id="card-streak">
-    <rect x="626" y="152" width="196" height="74" rx="12" fill="#0D1117" fill-opacity="0.88" stroke="#30363D" stroke-width="1"/>
-    <text x="640" y="170" class="mono bold" font-size="9" fill="#8B949E" letter-spacing="1">STREAK</text>
-    <text x="808" y="170" text-anchor="end" class="mono bold" font-size="9" fill="${stageConfig.secondary}">${streakClamped} / 52 WKS</text>
-    <text x="640" y="199" class="mono bold" font-size="22" fill="#E6EDF3">${streakClamped} <tspan font-size="11" fill="#8B949E">${streakClamped === 1 ? 'WEEK' : 'WEEKS'}</tspan></text>
-    <rect x="640" y="210" width="168" height="6" rx="3" fill="#21262D"/>
-    ${streakBarFill > 0 ? `<rect x="640" y="210" width="${streakBarFill}" height="6" rx="3" fill="url(#accentGrad)"/>` : ''}
-    <line x1="682" y1="210" x2="682" y2="216" stroke="#0D1117" stroke-width="1"/>
-    <line x1="724" y1="210" x2="724" y2="216" stroke="#0D1117" stroke-width="1"/>
-    <line x1="766" y1="210" x2="766" y2="216" stroke="#0D1117" stroke-width="1"/>
+    <rect x="281" y="76" width="116" height="88" rx="10" fill="#0D1117" fill-opacity="0.88" stroke="#30363D" stroke-width="1"/>
+    <text x="291" y="93" class="mono bold" font-size="8.5" fill="#8B949E" letter-spacing="0.8">STREAK</text>
+    <text x="291" y="122" class="mono bold" font-size="22" fill="#E6EDF3">${streakClamped}<tspan font-size="10" fill="#8B949E"> WKS</tspan></text>
+    <text x="291" y="138" class="mono bold" font-size="8" fill="${stageConfig.secondary}">${streakClamped} / 52 WEEKS</text>
+    <rect x="291" y="147" width="96" height="5" rx="2.5" fill="#21262D"/>
+    ${streakBarFill > 0 ? `<rect x="291" y="147" width="${streakBarFill}" height="5" rx="2.5" fill="url(#accentGrad)"/>` : ''}
+    <line x1="315" y1="147" x2="315" y2="152" stroke="#0D1117" stroke-width="1"/>
+    <line x1="339" y1="147" x2="339" y2="152" stroke="#0D1117" stroke-width="1"/>
+    <line x1="363" y1="147" x2="363" y2="152" stroke="#0D1117" stroke-width="1"/>
+  </g>
+
+  <line x1="18" y1="191" x2="397" y2="191" stroke="#21262D" stroke-width="1"/>
+  <text x="207.5" y="206" text-anchor="middle" class="mono bold" font-size="8.5" fill="#8B949E" letter-spacing="1.2">TOP LANGUAGES</text>
+  <g id="language-pills">
+    ${renderLanguagePills(data.topLanguages)}
   </g>
 </svg>
 `;
