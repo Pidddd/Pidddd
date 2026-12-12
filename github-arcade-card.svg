@@ -1,0 +1,199 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="415" height="260" viewBox="0 0 415 260" role="img" aria-label="GitHub Retro Arcade Stats for Pidddd">
+  <defs>
+    <linearGradient id="arcadeBgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0D1117"/>
+      <stop offset="55%" stop-color="#11161E"/>
+      <stop offset="100%" stop-color="#161B22"/>
+    </linearGradient>
+    <linearGradient id="arcadeBarGrad" gradientUnits="userSpaceOnUse" x1="0" y1="110" x2="0" y2="70">
+      <stop offset="0%" stop-color="#3FB950"/>
+      <stop offset="55%" stop-color="#58A6FF"/>
+      <stop offset="100%" stop-color="#D29922"/>
+    </linearGradient>
+    <pattern id="scanlines" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect width="4" height="2" fill="#000000" fill-opacity="0.14"/>
+    </pattern>
+    <clipPath id="outerClip">
+      <rect x="1" y="1" width="413" height="258" rx="15"/>
+    </clipPath>
+    <filter id="neonGlow" x="-10%" y="-10%" width="120%" height="120%">
+      <feGaussianBlur stdDeviation="1.4" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <style><![CDATA[
+    .mono {
+      font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, Courier, monospace;
+    }
+    .bold {
+      font-weight: 700;
+    }
+    .blink {
+      animation: arcadeBlink 1.15s steps(2, start) infinite;
+    }
+    .chart-pulse {
+      animation: chartGlow 3s ease-in-out infinite;
+    }
+    .power-bar {
+      animation: barShimmer 4s ease-in-out infinite;
+    }
+    @keyframes arcadeBlink {
+      0%, 55% { opacity: 1; }
+      56%, 100% { opacity: 0.18; }
+    }
+    @keyframes chartGlow {
+      0%, 100% { opacity: 0.88; }
+      50% { opacity: 1; }
+    }
+    @keyframes barShimmer {
+      0%, 100% { opacity: 0.92; }
+      50% { opacity: 1; }
+    }
+  ]]></style>
+
+  <rect x="0.5" y="0.5" width="414" height="259" rx="16" fill="url(#arcadeBgGrad)" stroke="#30363D" stroke-width="1"/>
+  <rect x="1" y="1" width="413" height="258" fill="url(#scanlines)" clip-path="url(#outerClip)"/>
+
+  <g id="arcade-header">
+    <text x="18" y="31" class="mono bold" font-size="11.5" letter-spacing="1"><tspan fill="#8B949E">PLAYER: </tspan><tspan fill="#58A6FF">PIDDDD</tspan></text>
+    <g class="blink">
+      <circle cx="366" cy="27" r="3" fill="#3FB950"/>
+      <text x="374" y="31" class="mono bold" font-size="10.5" fill="#3FB950" letter-spacing="1">1UP</text>
+    </g>
+    <line x1="18" y1="42" x2="397" y2="42" stroke="#30363D" stroke-width="1"/>
+  </g>
+
+  <g id="arcade-score-wave">
+    <text x="18" y="61" class="mono bold" font-size="9" fill="#D29922" letter-spacing="1.2">SCORE</text>
+    <text x="18" y="90" class="mono bold" font-size="25" fill="#E6EDF3" letter-spacing="0.5">599</text>
+    <text x="18" y="106" class="mono bold" font-size="8.5" fill="#3FB950">AVG 12/WK</text>
+    <text x="18" y="116" class="mono" font-size="7.5" fill="#8B949E">PAST 52 WEEKS</text>
+
+    <rect x="154" y="51" width="243" height="66" rx="9" fill="#0D1117" stroke="#30363D" stroke-width="1"/>
+    <text x="163" y="63" class="mono" font-size="7.5" fill="#8B949E" letter-spacing="0.8">52W ACTIVITY</text>
+    <text x="389" y="63" text-anchor="end" class="mono bold" font-size="7.5" fill="#58A6FF">PEAK 79</text>
+    <g class="chart-pulse" filter="url(#neonGlow)">
+      <rect x="164.0" y="108" width="3" height="2" rx="0.5" fill="#21262D"/>
+      <rect x="168.3" y="108" width="3" height="2" rx="0.5" fill="#21262D"/>
+      <rect x="172.7" y="108" width="3" height="2" rx="0.5" fill="#21262D"/>
+      <rect x="177.1" y="108" width="3" height="2" rx="0.5" fill="#21262D"/>
+      <rect x="181.4" y="108" width="3" height="2" rx="0.5" fill="#21262D"/>
+      <rect x="185.8" y="108" width="3" height="2" rx="0.5" fill="#21262D"/>
+      <rect x="190.1" y="108" width="3" height="2" rx="0.5" fill="#21262D"/>
+      <rect x="194.4" y="108" width="3" height="2" rx="0.5" fill="#21262D"/>
+      <rect x="198.8" y="107" width="3" height="3" rx="0.5" fill="url(#arcadeBarGrad)"/>
+      <rect x="203.2" y="92" width="3" height="18" rx="0.5" fill="url(#arcadeBarGrad)"/>
+      <rect x="207.5" y="97" width="3" height="13" rx="0.5" fill="url(#arcadeBarGrad)"/>
+      <rect x="211.8" y="102" width="3" height="8" rx="0.5" fill="url(#arcadeBarGrad)"/>
+      <rect x="216.2" y="107" width="3" height="3" rx="0.5" fill="url(#arcadeBarGrad)"/>
+      <rect x="220.6" y="102" width="3" height="8" rx="0.5" fill="url(#arcadeBarGrad)"/>
+      <rect x="224.9" y="108" width="3" height="2" rx="0.5" fill="#21262D"/>
+      <rect x="229.3" y="102" width="3" height="8" rx="0.5" fill="url(#arcadeBarGrad)"/>
+      <rect x="233.6" y="107" width="3" height="3" rx="0.5" fill="url(#arcadeBarGrad)"/>
+      <rect x="237.9" y="107" width="3" height="3" rx="0.5" fill="url(#arcadeBarGrad)"/>
+      <rect x="242.3" y="107" width="3" height="3" rx="0.5" fill="url(#arcadeBarGrad)"/>
+      <rect x="246.6" y="107" width="3" height="3" rx="0.5" fill="url(#arcadeBarGrad)"/>
+      <rect x="251.0" y="107" width="3" height="3" rx="0.5" fill="url(#arcadeBarGrad)"/>
+      <rect x="255.3" y="102" width="3" height="8" rx="0.5" fill="url(#arcadeBarGrad)"/>
+      <rect x="259.7" y="107" width="3" height="3" rx="0.5" fill="url(#arcadeBarGrad)"/>
+      <rect x="264.1" y="107" width="3" height="3" rx="0.5" fill="url(#arcadeBarGrad)"/>
+      <rect x="268.4" y="107" width="3" height="3" rx="0.5" fill="url(#arcadeBarGrad)"/>
+      <rect x="272.8" y="107" width="3" height="3" rx="0.5" fill="url(#arcadeBarGrad)"/>
+      <rect x="277.1" y="107" width="3" height="3" rx="0.5" fill="url(#arcadeBarGrad)"/>
+      <rect x="281.4" y="108" width="3" height="2" rx="0.5" fill="#21262D"/>
+      <rect x="285.8" y="108" width="3" height="2" rx="0.5" fill="#21262D"/>
+      <rect x="290.1" y="108" width="3" height="2" rx="0.5" fill="#21262D"/>
+      <rect x="294.5" y="108" width="3" height="2" rx="0.5" fill="#21262D"/>
+      <rect x="298.9" y="108" width="3" height="2" rx="0.5" fill="#21262D"/>
+      <rect x="303.2" y="108" width="3" height="2" rx="0.5" fill="#21262D"/>
+      <rect x="307.5" y="108" width="3" height="2" rx="0.5" fill="#21262D"/>
+      <rect x="311.9" y="108" width="3" height="2" rx="0.5" fill="#21262D"/>
+      <rect x="316.3" y="108" width="3" height="2" rx="0.5" fill="#21262D"/>
+      <rect x="320.6" y="107" width="3" height="3" rx="0.5" fill="url(#arcadeBarGrad)"/>
+      <rect x="324.9" y="107" width="3" height="3" rx="0.5" fill="url(#arcadeBarGrad)"/>
+      <rect x="329.3" y="107" width="3" height="3" rx="0.5" fill="url(#arcadeBarGrad)"/>
+      <rect x="333.6" y="102" width="3" height="8" rx="0.5" fill="url(#arcadeBarGrad)"/>
+      <rect x="338.0" y="92" width="3" height="18" rx="0.5" fill="url(#arcadeBarGrad)"/>
+      <rect x="342.4" y="72" width="3" height="38" rx="0.5" fill="url(#arcadeBarGrad)"/>
+      <rect x="346.7" y="72" width="3" height="38" rx="0.5" fill="url(#arcadeBarGrad)"/>
+      <rect x="351.0" y="108" width="3" height="2" rx="0.5" fill="#21262D"/>
+      <rect x="355.4" y="107" width="3" height="3" rx="0.5" fill="url(#arcadeBarGrad)"/>
+      <rect x="359.8" y="102" width="3" height="8" rx="0.5" fill="url(#arcadeBarGrad)"/>
+      <rect x="364.1" y="87" width="3" height="23" rx="0.5" fill="url(#arcadeBarGrad)"/>
+      <rect x="368.4" y="87" width="3" height="23" rx="0.5" fill="url(#arcadeBarGrad)"/>
+      <rect x="372.8" y="97" width="3" height="13" rx="0.5" fill="url(#arcadeBarGrad)"/>
+      <rect x="377.1" y="92" width="3" height="18" rx="0.5" fill="url(#arcadeBarGrad)"/>
+      <rect x="381.5" y="92" width="3" height="18" rx="0.5" fill="url(#arcadeBarGrad)"/>
+      <rect x="385.9" y="97" width="3" height="13" rx="0.5" fill="url(#arcadeBarGrad)"/>
+    </g>
+    <g>
+      <rect x="162" y="105" width="229" height="2" fill="#0D1117"/>
+      <rect x="162" y="100" width="229" height="2" fill="#0D1117"/>
+      <rect x="162" y="95" width="229" height="2" fill="#0D1117"/>
+      <rect x="162" y="90" width="229" height="2" fill="#0D1117"/>
+      <rect x="162" y="85" width="229" height="2" fill="#0D1117"/>
+      <rect x="162" y="80" width="229" height="2" fill="#0D1117"/>
+      <rect x="162" y="75" width="229" height="2" fill="#0D1117"/>
+    </g>
+  </g>
+
+  <g id="panel-hiscores">
+    <rect x="18" y="126" width="184" height="118" rx="10" fill="#0D1117" fill-opacity="0.92" stroke="#30363D" stroke-width="1"/>
+    <rect x="27" y="135" width="5" height="5" rx="1" fill="#D29922"/>
+    <text x="37" y="141" class="mono bold" font-size="9.5" fill="#D29922" letter-spacing="1">HI-SCORES</text>
+    <line x1="26" y1="149" x2="194" y2="149" stroke="#21262D" stroke-width="1"/>
+    
+    <g>
+      <text x="27" y="166" class="mono bold" font-size="9" fill="#D29922">01</text>
+      <text x="44" y="166" class="mono bold" font-size="9.5" fill="#E6EDF3">SI-DRIPP-Man…</text>
+      <text x="193" y="166" text-anchor="end" class="mono bold" font-size="9"><tspan fill="#D29922">★</tspan><tspan fill="#8B949E"> 0</tspan></text>
+    </g>
+    <g>
+      <text x="27" y="188" class="mono bold" font-size="9" fill="#58A6FF">02</text>
+      <text x="44" y="188" class="mono bold" font-size="9.5" fill="#E6EDF3">Pidddd</text>
+      <text x="193" y="188" text-anchor="end" class="mono bold" font-size="9"><tspan fill="#D29922">★</tspan><tspan fill="#8B949E"> 0</tspan></text>
+    </g>
+    <g>
+      <text x="27" y="210" class="mono bold" font-size="9" fill="#3FB950">03</text>
+      <text x="44" y="210" class="mono bold" font-size="9.5" fill="#E6EDF3">SI-DRIPP</text>
+      <text x="193" y="210" text-anchor="end" class="mono bold" font-size="9"><tspan fill="#D29922">★</tspan><tspan fill="#8B949E"> 0</tspan></text>
+    </g>
+    <g>
+      <text x="27" y="232" class="mono bold" font-size="9" fill="#8B949E">04</text>
+      <text x="44" y="232" class="mono bold" font-size="9.5" fill="#E6EDF3">Praktikum-Pe…</text>
+      <text x="193" y="232" text-anchor="end" class="mono bold" font-size="9"><tspan fill="#D29922">★</tspan><tspan fill="#8B949E"> 0</tspan></text>
+    </g>
+  </g>
+
+  <g id="panel-powerups">
+    <rect x="213" y="126" width="184" height="118" rx="10" fill="#0D1117" fill-opacity="0.92" stroke="#30363D" stroke-width="1"/>
+    <rect x="222" y="135" width="5" height="5" rx="1" fill="#3FB950"/>
+    <text x="232" y="141" class="mono bold" font-size="9.5" fill="#3FB950" letter-spacing="1">POWER-UPS</text>
+    <line x1="221" y1="149" x2="389" y2="149" stroke="#21262D" stroke-width="1"/>
+    
+    <g>
+      <text x="222" y="163" class="mono bold" font-size="9" fill="#E6EDF3">CSS</text>
+      <text x="388" y="163" text-anchor="end" class="mono bold" font-size="8.5" fill="#58A6FF">68.2%</text>
+      <g class="power-bar"><rect x="222" y="166" width="6" height="5" rx="1" fill="#58A6FF"/><rect x="230" y="166" width="6" height="5" rx="1" fill="#58A6FF"/><rect x="238" y="166" width="6" height="5" rx="1" fill="#58A6FF"/><rect x="246" y="166" width="6" height="5" rx="1" fill="#58A6FF"/><rect x="254" y="166" width="6" height="5" rx="1" fill="#58A6FF"/><rect x="262" y="166" width="6" height="5" rx="1" fill="#58A6FF"/><rect x="270" y="166" width="6" height="5" rx="1" fill="#58A6FF"/><rect x="278" y="166" width="6" height="5" rx="1" fill="#58A6FF"/><rect x="286" y="166" width="6" height="5" rx="1" fill="#58A6FF"/><rect x="294" y="166" width="6" height="5" rx="1" fill="#58A6FF"/><rect x="302" y="166" width="6" height="5" rx="1" fill="#58A6FF"/><rect x="310" y="166" width="6" height="5" rx="1" fill="#58A6FF"/><rect x="318" y="166" width="6" height="5" rx="1" fill="#58A6FF"/><rect x="326" y="166" width="6" height="5" rx="1" fill="#58A6FF"/><rect x="334" y="166" width="6" height="5" rx="1" fill="#21262D"/><rect x="342" y="166" width="6" height="5" rx="1" fill="#21262D"/><rect x="350" y="166" width="6" height="5" rx="1" fill="#21262D"/><rect x="358" y="166" width="6" height="5" rx="1" fill="#21262D"/><rect x="366" y="166" width="6" height="5" rx="1" fill="#21262D"/><rect x="374" y="166" width="6" height="5" rx="1" fill="#21262D"/><rect x="382" y="166" width="6" height="5" rx="1" fill="#21262D"/></g>
+    </g>
+    <g>
+      <text x="222" y="185" class="mono bold" font-size="9" fill="#E6EDF3">HTML</text>
+      <text x="388" y="185" text-anchor="end" class="mono bold" font-size="8.5" fill="#3FB950">11.4%</text>
+      <g class="power-bar"><rect x="222" y="188" width="6" height="5" rx="1" fill="#3FB950"/><rect x="230" y="188" width="6" height="5" rx="1" fill="#3FB950"/><rect x="238" y="188" width="6" height="5" rx="1" fill="#21262D"/><rect x="246" y="188" width="6" height="5" rx="1" fill="#21262D"/><rect x="254" y="188" width="6" height="5" rx="1" fill="#21262D"/><rect x="262" y="188" width="6" height="5" rx="1" fill="#21262D"/><rect x="270" y="188" width="6" height="5" rx="1" fill="#21262D"/><rect x="278" y="188" width="6" height="5" rx="1" fill="#21262D"/><rect x="286" y="188" width="6" height="5" rx="1" fill="#21262D"/><rect x="294" y="188" width="6" height="5" rx="1" fill="#21262D"/><rect x="302" y="188" width="6" height="5" rx="1" fill="#21262D"/><rect x="310" y="188" width="6" height="5" rx="1" fill="#21262D"/><rect x="318" y="188" width="6" height="5" rx="1" fill="#21262D"/><rect x="326" y="188" width="6" height="5" rx="1" fill="#21262D"/><rect x="334" y="188" width="6" height="5" rx="1" fill="#21262D"/><rect x="342" y="188" width="6" height="5" rx="1" fill="#21262D"/><rect x="350" y="188" width="6" height="5" rx="1" fill="#21262D"/><rect x="358" y="188" width="6" height="5" rx="1" fill="#21262D"/><rect x="366" y="188" width="6" height="5" rx="1" fill="#21262D"/><rect x="374" y="188" width="6" height="5" rx="1" fill="#21262D"/><rect x="382" y="188" width="6" height="5" rx="1" fill="#21262D"/></g>
+    </g>
+    <g>
+      <text x="222" y="207" class="mono bold" font-size="9" fill="#E6EDF3">PHP</text>
+      <text x="388" y="207" text-anchor="end" class="mono bold" font-size="8.5" fill="#D29922">10.4%</text>
+      <g class="power-bar"><rect x="222" y="210" width="6" height="5" rx="1" fill="#D29922"/><rect x="230" y="210" width="6" height="5" rx="1" fill="#D29922"/><rect x="238" y="210" width="6" height="5" rx="1" fill="#21262D"/><rect x="246" y="210" width="6" height="5" rx="1" fill="#21262D"/><rect x="254" y="210" width="6" height="5" rx="1" fill="#21262D"/><rect x="262" y="210" width="6" height="5" rx="1" fill="#21262D"/><rect x="270" y="210" width="6" height="5" rx="1" fill="#21262D"/><rect x="278" y="210" width="6" height="5" rx="1" fill="#21262D"/><rect x="286" y="210" width="6" height="5" rx="1" fill="#21262D"/><rect x="294" y="210" width="6" height="5" rx="1" fill="#21262D"/><rect x="302" y="210" width="6" height="5" rx="1" fill="#21262D"/><rect x="310" y="210" width="6" height="5" rx="1" fill="#21262D"/><rect x="318" y="210" width="6" height="5" rx="1" fill="#21262D"/><rect x="326" y="210" width="6" height="5" rx="1" fill="#21262D"/><rect x="334" y="210" width="6" height="5" rx="1" fill="#21262D"/><rect x="342" y="210" width="6" height="5" rx="1" fill="#21262D"/><rect x="350" y="210" width="6" height="5" rx="1" fill="#21262D"/><rect x="358" y="210" width="6" height="5" rx="1" fill="#21262D"/><rect x="366" y="210" width="6" height="5" rx="1" fill="#21262D"/><rect x="374" y="210" width="6" height="5" rx="1" fill="#21262D"/><rect x="382" y="210" width="6" height="5" rx="1" fill="#21262D"/></g>
+    </g>
+    <g>
+      <text x="222" y="229" class="mono bold" font-size="9" fill="#E6EDF3">Java</text>
+      <text x="388" y="229" text-anchor="end" class="mono bold" font-size="8.5" fill="#79C0FF">7.7%</text>
+      <g class="power-bar"><rect x="222" y="232" width="6" height="5" rx="1" fill="#79C0FF"/><rect x="230" y="232" width="6" height="5" rx="1" fill="#79C0FF"/><rect x="238" y="232" width="6" height="5" rx="1" fill="#21262D"/><rect x="246" y="232" width="6" height="5" rx="1" fill="#21262D"/><rect x="254" y="232" width="6" height="5" rx="1" fill="#21262D"/><rect x="262" y="232" width="6" height="5" rx="1" fill="#21262D"/><rect x="270" y="232" width="6" height="5" rx="1" fill="#21262D"/><rect x="278" y="232" width="6" height="5" rx="1" fill="#21262D"/><rect x="286" y="232" width="6" height="5" rx="1" fill="#21262D"/><rect x="294" y="232" width="6" height="5" rx="1" fill="#21262D"/><rect x="302" y="232" width="6" height="5" rx="1" fill="#21262D"/><rect x="310" y="232" width="6" height="5" rx="1" fill="#21262D"/><rect x="318" y="232" width="6" height="5" rx="1" fill="#21262D"/><rect x="326" y="232" width="6" height="5" rx="1" fill="#21262D"/><rect x="334" y="232" width="6" height="5" rx="1" fill="#21262D"/><rect x="342" y="232" width="6" height="5" rx="1" fill="#21262D"/><rect x="350" y="232" width="6" height="5" rx="1" fill="#21262D"/><rect x="358" y="232" width="6" height="5" rx="1" fill="#21262D"/><rect x="366" y="232" width="6" height="5" rx="1" fill="#21262D"/><rect x="374" y="232" width="6" height="5" rx="1" fill="#21262D"/><rect x="382" y="232" width="6" height="5" rx="1" fill="#21262D"/></g>
+    </g>
+  </g>
+</svg>

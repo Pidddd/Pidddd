@@ -1,0 +1,191 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="415" height="260" viewBox="0 0 415 260" role="img" aria-label="GitHub Code Pet for Pidddd">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0D1117"/>
+      <stop offset="55%" stop-color="#11161E"/>
+      <stop offset="100%" stop-color="#161B22"/>
+    </linearGradient>
+    <radialGradient id="auraGrad" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#A371F7" stop-opacity="0.34"/>
+      <stop offset="55%" stop-color="#58A6FF" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#A371F7" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="capsuleGlass" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#58A6FF" stop-opacity="0.16"/>
+      <stop offset="50%" stop-color="#161B22" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#A371F7" stop-opacity="0.24"/>
+    </linearGradient>
+    <linearGradient id="accentGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#A371F7"/>
+      <stop offset="100%" stop-color="#58A6FF"/>
+    </linearGradient>
+    <filter id="softGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="2" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <style><![CDATA[
+    .mono {
+      font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, Courier, monospace;
+    }
+    .bold {
+      font-weight: 700;
+    }
+    .pet-float {
+      animation: petFloat 3.4s ease-in-out infinite;
+    }
+    .aura-breathe {
+      animation: auraBreathe 3.4s ease-in-out infinite;
+    }
+    .status-pulse {
+      animation: statusPulse 2.2s ease-in-out infinite;
+    }
+    .star-1 {
+      animation: twinkle 2.6s ease-in-out infinite;
+    }
+    .star-2 {
+      animation: twinkle 3.5s ease-in-out 0.9s infinite;
+    }
+    .star-3 {
+      animation: twinkle 4.2s ease-in-out 1.7s infinite;
+    }
+    .zzz {
+      animation: zzzFloat 2.8s ease-in-out infinite;
+    }
+    @keyframes petFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+    @keyframes auraBreathe {
+      0%, 100% { opacity: 0.72; }
+      50% { opacity: 1; }
+    }
+    @keyframes statusPulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.35; }
+    }
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.2; }
+      50% { opacity: 0.95; }
+    }
+    @keyframes zzzFloat {
+      0%, 100% { opacity: 0.35; transform: translateY(0px); }
+      50% { opacity: 1; transform: translateY(-3px); }
+    }
+  ]]></style>
+
+  <rect x="0.5" y="0.5" width="414" height="259" rx="16" fill="url(#bgGrad)" stroke="#30363D" stroke-width="1"/>
+
+  <g id="starfield">
+    <circle cx="34" cy="66" r="1.2" fill="#E6EDF3" class="star-1"/>
+    <circle cx="142" cy="60" r="1.1" fill="#79C0FF" class="star-2"/>
+    <circle cx="138" cy="172" r="1.3" fill="#E6EDF3" class="star-3"/>
+    <circle cx="274" cy="62" r="1.2" fill="#58A6FF" class="star-1"/>
+    <circle cx="278" cy="174" r="1.1" fill="#A371F7" class="star-2"/>
+    <circle cx="386" cy="64" r="1.3" fill="#3FB950" class="star-3"/>
+  </g>
+
+  <g id="header-left">
+    <text x="18" y="29" class="mono bold" font-size="11" letter-spacing="1"><tspan fill="#E6EDF3">CODE PET</tspan><tspan fill="#6E7681"> // PIDDDD</tspan></text>
+    <rect x="18" y="36" width="142" height="19" rx="9.5" fill="#0D1117" stroke="#A371F7" stroke-opacity="0.6" stroke-width="1"/>
+    <circle cx="28" cy="45.5" r="2.6" fill="#A371F7"/>
+    <text x="35" y="48.5" class="mono bold" font-size="8.5" fill="#58A6FF" letter-spacing="0.4">STAGE 3 · VIVID ADULT</text>
+  </g>
+
+  <g id="status-badge">
+    <rect x="271" y="18" width="126" height="24" rx="12" fill="#0D1117" stroke="#3FB950" stroke-opacity="0.6" stroke-width="1"/>
+    <circle cx="283" cy="30" r="3" fill="#3FB950" class="status-pulse"/>
+    <text x="291" y="33.2" class="mono bold" font-size="9" fill="#E6EDF3" letter-spacing="0.5">WEEK 50 · ACTIVE</text>
+  </g>
+
+  <g id="card-contributions">
+    <rect x="18" y="76" width="116" height="88" rx="10" fill="#0D1117" fill-opacity="0.88" stroke="#30363D" stroke-width="1"/>
+    <text x="28" y="93" class="mono bold" font-size="8.5" fill="#8B949E" letter-spacing="0.8">CONTRIBS</text>
+    <text x="28" y="122" class="mono bold" font-size="22" fill="#E6EDF3">599</text>
+    <text x="28" y="138" class="mono bold" font-size="8" fill="#58A6FF">MAX EVO</text>
+    <rect x="28" y="147" width="96" height="5" rx="2.5" fill="#21262D"/>
+    <rect x="28" y="147" width="96" height="5" rx="2.5" fill="url(#accentGrad)"/>
+  </g>
+
+  <g id="pet-capsule">
+    <ellipse cx="207.5" cy="116" rx="68" ry="54" fill="url(#auraGrad)" class="aura-breathe"/>
+    <ellipse cx="207.5" cy="168" rx="56" ry="9" fill="#0D1117" stroke="#30363D" stroke-width="1.1"/>
+    <ellipse cx="207.5" cy="164" rx="46" ry="6.5" fill="#A371F7" fill-opacity="0.22" stroke="#A371F7" stroke-width="1.2" filter="url(#softGlow)"/>
+    <path d="M 156 161 L 156 106 A 51.5 51.5 0 0 1 259 106 L 259 161 A 51.5 8 0 0 1 156 161 Z" fill="url(#capsuleGlass)" stroke="#A371F7" stroke-opacity="0.55" stroke-width="1.3"/>
+    <path d="M 166 104 A 42 42 0 0 1 191 67" fill="none" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="2" stroke-linecap="round"/>
+    <ellipse cx="207.5" cy="159" rx="24" ry="3.5" fill="#0D1117" opacity="0.5"/>
+    <g transform="translate(207.5, 118) scale(0.76) translate(-425, -104)">
+      
+    <g class="pet-float">
+      <ellipse cx="425" cy="48" rx="24" ry="5" fill="none" stroke="#58A6FF" stroke-width="1.4" opacity="0.85" filter="url(#softGlow)"/>
+      <polygon points="415,54 417,44 422,49 425,41 428,49 433,44 435,54" fill="#F2CC60" filter="url(#softGlow)"/>
+      <circle cx="378" cy="86" r="3" fill="#58A6FF" class="star-1" filter="url(#softGlow)"/>
+      <circle cx="472" cy="80" r="2.6" fill="#F2CC60" class="star-2" filter="url(#softGlow)"/>
+      <path d="M 449 134 Q 470 132 468 111 Q 467 104 474 102" fill="none" stroke="#A371F7" stroke-width="3.2" stroke-linecap="round"/>
+      <circle cx="475" cy="101" r="3.6" fill="#58A6FF" filter="url(#softGlow)"/>
+      <rect x="402" y="114" width="46" height="30" rx="13" fill="#1A1F33" stroke="#A371F7" stroke-width="1.6"/>
+      <rect x="394" y="121" width="8" height="13" rx="4" fill="#1A1F33" stroke="#A371F7" stroke-width="1.4"/>
+      <rect x="448" y="121" width="8" height="13" rx="4" fill="#1A1F33" stroke="#A371F7" stroke-width="1.4"/>
+      <rect x="407" y="113" width="36" height="5" rx="2.5" fill="url(#accentGrad)"/>
+      <polygon points="425,122 431,129 425,136 419,129" fill="#58A6FF" opacity="0.9"/>
+      <polygon points="425,125 428,129 425,133 422,129" fill="#F2CC60"/>
+      <polygon points="394,80 400,54 418,70" fill="#1D2238" stroke="#A371F7" stroke-width="1.7" stroke-linejoin="round"/>
+      <polygon points="400,76 403,62 413,72" fill="#58A6FF" opacity="0.75"/>
+      <polygon points="456,80 450,54 432,70" fill="#1D2238" stroke="#A371F7" stroke-width="1.7" stroke-linejoin="round"/>
+      <polygon points="450,76 447,62 437,72" fill="#58A6FF" opacity="0.75"/>
+      <rect x="393" y="68" width="64" height="46" rx="19" fill="#1D2238" stroke="#A371F7" stroke-width="1.8"/>
+      <rect x="401" y="78" width="48" height="26" rx="11" fill="#0D1117" stroke="#30363D" stroke-width="1.2"/>
+      
+    <rect x="408" y="85" width="9" height="9" rx="4" fill="#58A6FF"/>
+    <rect x="433" y="85" width="9" height="9" rx="4" fill="#58A6FF"/>
+    <circle cx="414" cy="87.8" r="1.6" fill="#FFFFFF"/>
+    <circle cx="439" cy="87.8" r="1.6" fill="#FFFFFF"/>
+    <rect x="404" y="96" width="5" height="2" rx="1" fill="#A371F7" opacity="0.85"/>
+    <rect x="441" y="96" width="5" height="2" rx="1" fill="#A371F7" opacity="0.85"/>
+    <path d="M 421 97 L 423 99.2 L 425 97 L 427 99.2 L 429 97" fill="none" stroke="#F2CC60" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    </g>
+  </g>
+
+  <g id="card-streak">
+    <rect x="281" y="76" width="116" height="88" rx="10" fill="#0D1117" fill-opacity="0.88" stroke="#30363D" stroke-width="1"/>
+    <text x="291" y="93" class="mono bold" font-size="8.5" fill="#8B949E" letter-spacing="0.8">STREAK</text>
+    <text x="291" y="122" class="mono bold" font-size="22" fill="#E6EDF3">8<tspan font-size="10" fill="#8B949E"> WKS</tspan></text>
+    <text x="291" y="138" class="mono bold" font-size="8" fill="#58A6FF">8 / 52 WEEKS</text>
+    <rect x="291" y="147" width="96" height="5" rx="2.5" fill="#21262D"/>
+    <rect x="291" y="147" width="15" height="5" rx="2.5" fill="url(#accentGrad)"/>
+    <line x1="315" y1="147" x2="315" y2="152" stroke="#0D1117" stroke-width="1"/>
+    <line x1="339" y1="147" x2="339" y2="152" stroke="#0D1117" stroke-width="1"/>
+    <line x1="363" y1="147" x2="363" y2="152" stroke="#0D1117" stroke-width="1"/>
+  </g>
+
+  <line x1="18" y1="191" x2="397" y2="191" stroke="#21262D" stroke-width="1"/>
+  <text x="207.5" y="206" text-anchor="middle" class="mono bold" font-size="8.5" fill="#8B949E" letter-spacing="1.2">TOP LANGUAGES</text>
+  <g id="language-pills">
+    
+      <g>
+        <rect x="91" y="216" width="54" height="24" rx="12" fill="#0D1117" stroke="#30363D" stroke-width="1"/>
+        <circle cx="102" cy="228" r="3" fill="#663399"/>
+        <text x="110" y="231.2" class="mono bold" font-size="9.5" fill="#E6EDF3">CSS</text>
+      </g>
+      <g>
+        <rect x="151" y="216" width="54" height="24" rx="12" fill="#0D1117" stroke="#30363D" stroke-width="1"/>
+        <circle cx="162" cy="228" r="3" fill="#e34c26"/>
+        <text x="170" y="231.2" class="mono bold" font-size="9.5" fill="#E6EDF3">HTML</text>
+      </g>
+      <g>
+        <rect x="211" y="216" width="54" height="24" rx="12" fill="#0D1117" stroke="#30363D" stroke-width="1"/>
+        <circle cx="222" cy="228" r="3" fill="#4F5D95"/>
+        <text x="230" y="231.2" class="mono bold" font-size="9.5" fill="#E6EDF3">PHP</text>
+      </g>
+      <g>
+        <rect x="271" y="216" width="54" height="24" rx="12" fill="#0D1117" stroke="#30363D" stroke-width="1"/>
+        <circle cx="282" cy="228" r="3" fill="#b07219"/>
+        <text x="290" y="231.2" class="mono bold" font-size="9.5" fill="#E6EDF3">Java</text>
+      </g>
+  </g>
+</svg>
